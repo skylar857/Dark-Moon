@@ -1,0 +1,27 @@
+{
+  "target": "https://example.com",
+  "scan_duration": "14m 32s",
+  "vulnerabilities": [
+    {
+      "type": "Information Disclosure",
+      "severity": "Low",
+      "detail": "Server version exposed in HTTP headers."
+    },
+    {
+      "type": "SQL Injection",
+      "severity": "Critical",
+      "detail": "Database vulnerable to boolean-based blind SQLi on /login endpoint.",
+      "endpoint": "POST /login",
+      "payload": "username=admin' OR '1'='1'--&password=x",
+      "patch_language": "python"
+    },
+    {
+      "type": "Cross-Site Scripting (XSS)",
+      "severity": "High",
+      "detail": "Reflected XSS found in the search parameter.",
+      "endpoint": "GET /search",
+      "payload": "q=<script>alert(document.domain)</script>",
+      "patch_language": "javascript"
+    }
+  ]
+}
